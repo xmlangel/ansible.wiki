@@ -10,11 +10,15 @@ Ansible은 단순한 방법으로 SSH를 원격 접속하지 않고, 전송은 P
 
 기본적으로 /etc/ansible/hosts 에 인벤터리를 생성하지만 -i 옵션으로 지정해서 사용하는것이 편하다.
 
+```
    192.168.122.221
    192.168.122.222
    192.168.122.223
+```
 
 이제 모든 노드에 핑을 때려보도록 하겠습니다.
+
+#Parallelism and Shell Commands
 
 # File Transfer
 
