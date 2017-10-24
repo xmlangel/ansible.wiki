@@ -61,6 +61,9 @@ ansible -i host master -m ping
 
 ```
 ansible atlanta -a "/usr/bin/foo" -u username
+
+ansible -i hosts all -m shell -a  "/root/test.sh"
+
 ansible raleigh -m shell -a 'echo $TERM'
 ```
 http://docs.ansible.com/ansible/latest/intro_adhoc.html#parallelism-and-shell-commands
