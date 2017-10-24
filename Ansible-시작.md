@@ -180,3 +180,22 @@ As well as delete directories (recursively) and delete files:
 
 $ ansible webservers -m file -a "dest=/path/to/c state=absent"
 ```
+# Managing Packages
+
+```
+There are modules available for yum and apt. Here are some examples with yum.
+
+Ensure a package is installed, but don’t update it:
+
+$ ansible webservers -m yum -a "name=acme state=present"
+Ensure a package is installed to a specific version:
+
+$ ansible webservers -m yum -a "name=acme-1.5 state=present"
+Ensure a package is at the latest version:
+
+$ ansible webservers -m yum -a "name=acme state=latest"
+Ensure a package is not installed:
+
+$ ansible webservers -m yum -a "name=acme state=absent"
+Ansible has modules for managing packages under many platforms. If there isn’t a module for your package manager, you can install packages using the command module or (better!) contribute a module for your package manager. Stop by the mailing list for info/details.
+```
