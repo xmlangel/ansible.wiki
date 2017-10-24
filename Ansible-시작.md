@@ -60,6 +60,8 @@ ansible -i host master -m ping
 -a 옵션을 이용하거나 -m 을 이용해서 shell command를 직접 입력할 수 있다.
 
 ```
+ansible -i hosts all -a "/bin/bash /root/test.sh"
+
 ansible -i hosts all -m shell -a  "/root/test.sh"
 
 ```
