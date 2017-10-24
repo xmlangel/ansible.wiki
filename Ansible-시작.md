@@ -127,7 +127,29 @@ So far we’ve been demoing simple command execution, but most Ansible modules a
 
 Ansible 은 SCP를 이용해서 많은 파일을 패러럴하게 복사할수 있다.
 ```
-ansible atlanta -m copy -a "src=/etc/hosts dest=/tmp/hosts"
+ansible -i hosts all -m copy -a  "src=test.txt  dest=/root/ansible_test/test.txt"
+```
+```
+result
+10.122.37.211 | SUCCESS => {
+    "changed": true,
+    "checksum": "e10b20a1a89efae352e2a60ae5b904792190f9ce",
+    "dest": "/root/ansible_test/test.txt",
+    "failed": false,
+    "gid": 0,
+    "group": "root",
+    "md5sum": "cc95ede37809d2f1803980dd42506a31",
+    "mode": "0644",
+    "owner": "root",
+    "size": 73,
+    "src": "/root/.ansible/tmp/ansible-tmp-1508860461.32-204845801831980/source",
+    "state": "file",
+    "uid": 0
+
+.
+├── test.sh
+└── test.txt
+
 ```
 
 http://docs.ansible.com/ansible/latest/intro_adhoc.html#file-transfer
