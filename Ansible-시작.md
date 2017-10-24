@@ -9,7 +9,7 @@ SSH키를 사용하는 것이 권장되지만 –ask-pass 옵션을 사용하여
 
 Ansible은 단순한 방법으로 SSH를 원격 접속하지 않고, 전송은 Pluggable Transport를 지원하며 chroot, lxc, jail 컨테이너를 사용하여 관리되는 요소들을 로컬에서 관리한다고 한다.
 
-# 인벤토리(Inventory)
+# Inventory
 
 기본적으로 /etc/ansible/hosts 에 인벤터리를 생성하지만 -i 옵션으로 지정해서 사용하는것이 편하다.
 
