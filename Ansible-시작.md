@@ -18,13 +18,15 @@ Ansible은 단순한 방법으로 SSH를 원격 접속하지 않고, 전송은 P
 ```
 
 전체에대해서 비밀번호를 지정 가능
+```
 [all:vars]
 ansible_connection=ssh
 #ansible_ssh_user=root
 #ansible_ssh_pass=비밀번호
-
+```
 
 key 기반이용
+
 ```
 [master]
 10.122.38.189 ansible_ssh_private_key_file=/home/test.pem ansible_ssh_user=ubuntu
@@ -36,6 +38,7 @@ key 기반이용
 10.122.37.211 ansible_ssh_user=root ansible_ssh_pass=비밀번호
 ```
 
+```
 [vagrant]
 #10.0.2.15
 ```
