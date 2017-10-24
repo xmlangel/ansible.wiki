@@ -60,11 +60,8 @@ ansible -i host master -m ping
 -a 옵션을 이용하거나 -m 을 이용해서 shell command를 직접 입력할 수 있다.
 
 ```
-ansible atlanta -a "/usr/bin/foo" -u username
-
 ansible -i hosts all -m shell -a  "/root/test.sh"
 
-ansible raleigh -m shell -a 'echo $TERM'
 ```
 http://docs.ansible.com/ansible/latest/intro_adhoc.html#parallelism-and-shell-commands
 
