@@ -1,5 +1,5 @@
 원격 머신과 통신할 때 Ansible은 기본적으로 SSH 키를 사용하고 있다는 가정하에 동작한다. 
-### 대상호스트리스트(inventory)<https://github.com/xmlangel/ansible/wiki/Ansible-%EC%8B%9C%EC%9E%91#Inventory>
+### 대상호스트리스트(inventory)<https://github.com/xmlangel/ansible/wiki/Ansible-%EC%8B%9C%EC%9E%91#inventory>
 ### 쉘 커맨드 실행 <https://github.com/xmlangel/ansible/wiki/Ansible-%EC%8B%9C%EC%9E%91#parallelism-and-shell-commands>
 ### 파일전송 <https://github.com/xmlangel/ansible/wiki/Ansible-%EC%8B%9C%EC%9E%91#file-transfer>
 ### 패키지관리 <https://github.com/xmlangel/ansible/wiki/Ansible-%EC%8B%9C%EC%9E%91#managing-packages>
