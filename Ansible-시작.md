@@ -10,15 +10,48 @@ Ansible은 단순한 방법으로 SSH를 원격 접속하지 않고, 전송은 P
 
 기본적으로 /etc/ansible/hosts 에 인벤터리를 생성하지만 -i 옵션으로 지정해서 사용하는것이 편하다.
 
+호스트 아이피만 지정하는 거
 ```
    192.168.122.221
    192.168.122.222
    192.168.122.223
 ```
 
-이제 모든 노드에 핑을 때려보도록 하겠습니다.
+전체에대해서 비밀번호를 지정 가능
+[all:vars]
+ansible_connection=ssh
+#ansible_ssh_user=root
+#ansible_ssh_pass=비밀번호
+
+
+key 기반이용
+```
+[master]
+10.122.38.189 ansible_ssh_private_key_file=/home/test.pem ansible_ssh_user=ubuntu
+```
+
+비밀번호 이용
+```
+[slave]
+10.122.37.211 ansible_ssh_user=root ansible_ssh_pass=비밀번호
+```
+
+[vagrant]
+#10.0.2.15
+```
+
+이제 모든 노드에 핑을 때리려면 아래와 같이 하면된다.
+```
+ansible all -m ping
+```
+
+인벤토리 지정 master 에 대해서만 ping
+```
+ansible -i host master -m ping
+```
 
 #Parallelism and Shell Commands
+
 
 # File Transfer
 
