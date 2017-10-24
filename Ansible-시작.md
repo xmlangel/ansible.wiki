@@ -53,7 +53,63 @@ ansible all -m ping
 ansible -i host master -m ping
 ```
 
-#Parallelism and Shell Commands
+# Parallelism and Shell Commands
+가이드에서는 비밀번호를 입력하는 거 보다 ssh-agent를 이용해서 key 기반인증을 하는게 낳다고 한다.
+
+```
+Let’s use Ansible’s command line tool to reboot all web servers in Atlanta, 10 at a time. First, let’s set up SSH-agent so it can remember our credentials:
+
+$ ssh-agent bash
+$ ssh-add ~/.ssh/id_rsa
+If you don’t want to use ssh-agent and want to instead SSH with a password instead of keys, you can with --ask-pass (-k), but it’s much better to just use ssh-agent.
+```
+
+Now to run the command on all servers in a group, in this case, atlanta, in 10 parallel forks:
+```
+$ ansible atlanta -a "/sbin/reboot" -f 10
+```
+
+/usr/bin/ansible will default to running from your user account. If you do not like this behavior, pass in “-u username”. If you want to run commands as a different user, it looks like this:
+
+```
+$ ansible atlanta -a "/usr/bin/foo" -u username
+```
+
+Often you’ll not want to just do things from your user account. If you want to run commands through privilege escalation:
+
+```
+$ ansible atlanta -a "/usr/bin/foo" -u username --become [--ask-become-pass]
+```
+
+Use --ask-become-pass (-K) if you are not using a passwordless privilege escalation method (sudo/su/pfexec/doas/etc). This will interactively prompt you for the password to use. Use of a passwordless setup makes things easier to automate, but it’s not required.
+
+It is also possible to become a user other than root using --become-user:
+
+```
+$ ansible atlanta -a "/usr/bin/foo" -u username --become-user otheruser [--ask-become-pass]
+```
+
+
+The -f 10 in the above specifies the usage of 10 simultaneous processes to use. You can also set this in Configuration file to avoid setting it again. The default is actually 5, which is really small and conservative. You are probably going to want to talk to a lot more simultaneous hosts so feel free to crank this up. If you have more hosts than the value set for the fork count, Ansible will talk to them, but it will take a little longer. Feel free to push this value as high as your system can handle!
+
+You can also select what Ansible “module” you want to run. Normally commands also take a -m for module name, but the default module name is ‘command’, so we didn’t need to specify that all of the time. We’ll use -m in later examples to run some other About Modules.
+
+
+Note
+The command - Executes a command on a remote node module does not support extended shell syntax like piping and redirects (although shell variables will always work). If your command requires shell-specific syntax, use the shell module instead. Read more about the differences on the About Modules page.
+Using the shell - Execute commands in nodes. module looks like this:
+
+
+```
+$ ansible raleigh -m shell -a 'echo $TERM'
+```
+
+
+When running any command with the Ansible ad hoc CLI (as opposed to Playbooks), pay particular attention to shell quoting rules, so the local shell doesn’t eat a variable before it gets passed to Ansible. For example, using double rather than single quotes in the above example would evaluate the variable on the box you were on.
+
+
+
+So far we’ve been demoing simple command execution, but most Ansible modules are not simple imperative scripts. Instead, they use a declarative model, calculating and executing the actions required to reach a specified final state. Furthermore, they achieve a form of idempotence by checking the current state before they begin, and if the current state matches the specified final state, doing nothing. However, we also recognize that running arbitrary commands can be valuable, so Ansible easily supports both.
 
 
 # File Transfer
