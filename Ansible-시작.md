@@ -55,6 +55,13 @@ ansible -i host master -m ping
 
 # Parallelism and Shell Commands
 가이드에서는 비밀번호를 입력하는 거 보다 ssh-agent를 이용해서 key 기반인증을 하는게 낳다고 한다.
+-a 옵션을 이용하거나 -m 을 이용해서 shell command를 직접 입력할 수 있다.
+
+```
+ansible atlanta -a "/usr/bin/foo" -u username
+ansible raleigh -m shell -a 'echo $TERM'
+```
+http://docs.ansible.com/ansible/latest/intro_adhoc.html#parallelism-and-shell-commands
 
 ```
 Let’s use Ansible’s command line tool to reboot all web servers in Atlanta, 10 at a time. First, let’s set up SSH-agent so it can remember our credentials:
