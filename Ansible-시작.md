@@ -182,6 +182,72 @@ $ ansible webservers -m file -a "dest=/path/to/c state=absent"
 ```
 # Managing Packages
 
+패키지 설치 ubuntu 는 apt, redhat 계열은 yum 으로 설치 가능
+
+이미 설치된경우 아래와 같이 changed false
+```
+ansible -i hosts all  -m apt -a "name=htop state=present"
+10.122.37.211 | SUCCESS => {
+    "cache_update_time": 1507836265,
+    "cache_updated": false,
+    "changed": false,
+    "failed": false
+}
+```
+설치안되어있으면 설치한다.
+```
+ansible -i hosts all  -m apt -a "name=htop state=present"
+
+10.122.37.211 | SUCCESS => {
+    "cache_update_time": 1507836265,
+    "cache_updated": false,
+    "changed": true,
+    "failed": false,
+    "stderr": "",
+    "stderr_lines": [],
+    "stdout": "Reading package lists...\nBuilding dependency tree...\nReading state information...\nThe following NEW packages will be installed:\n  htop\n0 upgraded, 1 newly installed, 0 to remove and 98 not upgraded.\nNeed to get 0 B/76.4 kB of archives.\nAfter this operation, 215 kB of additional disk space will be used.\nSelecting previously unselected package htop.\r\n(Reading database ... \r(Reading database ... 5%\r(Reading database ... 10%\r(Reading database ... 15%\r(Reading database ... 20%\r(Reading database ... 25%\r(Reading database ... 30%\r(Reading database ... 35%\r(Reading database ... 40%\r(Reading database ... 45%\r(Reading database ... 50%\r(Reading database ... 55%\r(Reading database ... 60%\r(Reading database ... 65%\r(Reading database ... 70%\r(Reading database ... 75%\r(Reading database ... 80%\r(Reading database ... 85%\r(Reading database ... 90%\r(Reading database ... 95%\r(Reading database ... 100%\r(Reading database ... 79880 files and directories currently installed.)\r\nPreparing to unpack .../htop_2.0.1-1ubuntu1_amd64.deb ...\r\nUnpacking htop (2.0.1-1ubuntu1) ...\r\nProcessing triggers for mime-support (3.59ubuntu1) ...\r\nProcessing triggers for man-db (2.7.5-1) ...\r\nSetting up htop (2.0.1-1ubuntu1) ...\r\n",
+    "stdout_lines": [
+        "Reading package lists...",
+        "Building dependency tree...",
+        "Reading state information...",
+        "The following NEW packages will be installed:",
+        "  htop",
+        "0 upgraded, 1 newly installed, 0 to remove and 98 not upgraded.",
+        "Need to get 0 B/76.4 kB of archives.",
+        "After this operation, 215 kB of additional disk space will be used.",
+        "Selecting previously unselected package htop.",
+        "(Reading database ... ",
+        "(Reading database ... 5%",
+        "(Reading database ... 10%",
+        "(Reading database ... 15%",
+        "(Reading database ... 20%",
+        "(Reading database ... 25%",
+        "(Reading database ... 30%",
+        "(Reading database ... 35%",
+        "(Reading database ... 40%",
+        "(Reading database ... 45%",
+        "(Reading database ... 50%",
+        "(Reading database ... 55%",
+        "(Reading database ... 60%",
+        "(Reading database ... 65%",
+        "(Reading database ... 70%",
+        "(Reading database ... 75%",
+        "(Reading database ... 80%",
+        "(Reading database ... 85%",
+        "(Reading database ... 90%",
+        "(Reading database ... 95%",
+        "(Reading database ... 100%",
+        "(Reading database ... 79880 files and directories currently installed.)",
+        "Preparing to unpack .../htop_2.0.1-1ubuntu1_amd64.deb ...",
+        "Unpacking htop (2.0.1-1ubuntu1) ...",
+        "Processing triggers for mime-support (3.59ubuntu1) ...",
+        "Processing triggers for man-db (2.7.5-1) ...",
+        "Setting up htop (2.0.1-1ubuntu1) ..."
+    ]
+}
+
+```
+
 ```
 There are modules available for yum and apt. Here are some examples with yum.
 
