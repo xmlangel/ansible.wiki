@@ -1,4 +1,8 @@
-원격 머신과 통신할 때 Ansible은 기본적으로 SSH 키를 사용하고 있다는 가정하에 동작한다. 
+원격 머신과 통신할 때 Ansible은 기본적으로 SSH 키를 사용해서 관리하고자 하는 대상에 agent 없이 ssh 접속을 통해서 관리를 할수 있게 해주는 도구이다.
+Ansible은 단순한 방법으로 SSH를 원격 접속하지 않고, 전송은 Pluggable Transport를 지원하며 chroot, lxc, jail 컨테이너를 사용하여 관리되는 요소들을 로컬에서 관리한다고 한다.
+
+python 을 기본으로 이용한다. 그래서 기본적으로 파이선이 깔려 있어야지만 동작을 한다.
+
 ### 대상호스트리스트(inventory)<https://github.com/xmlangel/ansible/wiki/Ansible-%EC%8B%9C%EC%9E%91#inventory>
 ### 쉘 커맨드 실행 <https://github.com/xmlangel/ansible/wiki/Ansible-%EC%8B%9C%EC%9E%91#parallelism-and-shell-commands>
 ### 파일전송 <https://github.com/xmlangel/ansible/wiki/Ansible-%EC%8B%9C%EC%9E%91#file-transfer>
@@ -11,7 +15,6 @@
 SSH키를 사용하는 것이 권장되지만 –ask-pass 옵션을 사용하여 패스워드 인증을 사용하는 것도 가능하다. 
 만약 sudo 기능을 사용하고 이때에 비밀번호를 입력할 필요가 있다면 –ask-become-pass 옵션을 이용하여 이용 가능
 
-Ansible은 단순한 방법으로 SSH를 원격 접속하지 않고, 전송은 Pluggable Transport를 지원하며 chroot, lxc, jail 컨테이너를 사용하여 관리되는 요소들을 로컬에서 관리한다고 한다.
 
 # Inventory
 
