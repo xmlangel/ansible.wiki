@@ -1,7 +1,7 @@
 원격 머신과 통신할 때 Ansible은 기본적으로 SSH 키를 사용하고 있다는 가정하에 동작한다. 
 
-https://github.com/xmlangel/ansible/wiki/Ansible-%EC%8B%9C%EC%9E%91#parallelism-and-shell-commands
-# File Transfer
+### Parallelism and Shell Commands <https://github.com/xmlangel/ansible/wiki/Ansible-%EC%8B%9C%EC%9E%91#parallelism-and-shell-commands>
+### File Transfer<https://github.com/xmlangel/ansible/wiki/Ansible-%EC%8B%9C%EC%9E%91/_edit#file-transfer>
 SSH키를 사용하는 것이 권장되지만 –ask-pass 옵션을 사용하여 패스워드 인증을 사용하는 것도 가능하다. 
 
 만약 sudo 기능을 사용하고 이때에 비밀번호를 입력할 필요가 있다면 –ask-become-pass 옵션을 이용하여 이용 가능
