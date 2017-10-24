@@ -1,5 +1,8 @@
-원격 머신과 통신할 때 Ansible은 기본적으로 SSH 키를 사용해서 관리하고자 하는 대상에 agent 없이 ssh 접속을 통해서 관리를 할수 있게 해주는 도구이다.
-Ansible은 단순한 방법으로 SSH를 원격 접속하지 않고, 전송은 Pluggable Transport를 지원하며 chroot, lxc, jail 컨테이너를 사용하여 관리되는 요소들을 로컬에서 관리한다고 한다.
+Ansible은 chef, puppet 과 같이 프로비저닝을할 수 있게 해주는 툴이다. 
+
+관리하고자 하는 대상에 agent 없이 ssh 접속을 통해서 관리를 할 수 있다.
+
+단순한 방법으로 SSH를 원격 접속하지 않고, 전송은 Pluggable Transport를 지원하며 chroot, lxc, jail 컨테이너를 사용하여 관리되는 요소들을 로컬에서 관리한다고 한다.
 
 python 을 기본으로 이용한다. 그래서 기본적으로 파이선이 깔려 있어야지만 동작을 한다.
 
