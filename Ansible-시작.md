@@ -387,3 +387,20 @@ Ensure a package is not installed:
 $ ansible webservers -m yum -a "name=acme state=absent"
 Ansible has modules for managing packages under many platforms. If there isn’t a module for your package manager, you can install packages using the command module or (better!) contribute a module for your package manager. Stop by the mailing list for info/details.
 ```
+# Managing Services
+서비스를 시작중지할 수 있다.
+
+```
+ansible -i hosts all  -m service -a "name=httpd state=starte"
+```
+
+Ensure a service is started on all webservers:
+
+$ ansible webservers -m service -a "name=httpd state=started"
+Alternatively, restart a service on all webservers:
+
+$ ansible webservers -m service -a "name=httpd state=restarted"
+Ensure a service is stopped:
+
+$ ansible webservers -m service -a "name=httpd state=stopped"
+
